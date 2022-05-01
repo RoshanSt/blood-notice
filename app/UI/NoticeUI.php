@@ -61,8 +61,9 @@ class NoticeUI extends BaseUI
             'notice_title' => 'required|string|max:255',
             'notice_date' => 'required|date',
             'notice_details' => 'string|nullable',
-            'is_scrollable' => 'nullable|boolean',
-            'is_popup' => 'nullable|boolean',
+            'is_scrollable' => 'required|boolean',
+            'is_popup' => 'required|boolean',
+            'status' => 'required|boolean',
             
 
         ],
@@ -71,8 +72,9 @@ class NoticeUI extends BaseUI
             'notice_date' => 'required|date',
             'notice_image' => 'nullable|string|max:255',
             'notice_details' => 'string|nullable',
-            'is_scrollable' => 'nullable|boolean',
-            'is_popup' => 'nullable|boolean',
+            'is_scrollable' => 'required|boolean',
+            'is_popup' => 'required|boolean',
+            'status' => 'required|boolean',
             
         ]
     ];
