@@ -14,6 +14,7 @@ class NoticeUI extends BaseUI
         'notice_title' => 'Title',
         'notice_date' => "Date",
         'notice_details' => "Details",
+        'notice_image' => "Image",
         'is_scrollable' => "Is Scrollable ?",
         'is_popup' => "Is Popup ?",
      
@@ -92,7 +93,7 @@ class NoticeUI extends BaseUI
     
     public function notice_image($model)
     {
-       return $model->image() ? "<img style='width:50px' src=".$model->image()->path.">" :"" ;
+       return $model->image() ? "<img style='width:50px' src=".$model->image()->path.">" :"No image" ;
     }
   
 }
