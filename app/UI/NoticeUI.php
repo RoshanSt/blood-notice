@@ -11,14 +11,11 @@ class NoticeUI extends BaseUI
     public $title = "Notices";
 
     public $columns = [
-        'notice_title' => 'Title',
-        'notice_date' => "Date",
-        'notice_details' => "Details",
-        'notice_image' => "Image",
+        'title' => 'Title',
+        'date' => "Date",
         'is_scrollable' => "Is Scrollable ?",
         'is_popup' => "Is Popup ?",
-     
-        
+        'status' => 'Status'
     ];
 
     public $permissions = [
@@ -36,6 +33,10 @@ class NoticeUI extends BaseUI
     public function getActions()
     {
         return [
+            'status' => [
+                'permission' => $this->permissions['edit'],
+                'route' => "admin.$this->route.status",
+            ],
             'edit' => [
                 'icon' => 'bi bi-pencil-square',
                 'permission' => $this->permissions['edit'],
@@ -45,7 +46,7 @@ class NoticeUI extends BaseUI
                 'permission' => $this->permissions['destroy'],
                 'route' => "admin.$this->route.destroy",
             ],
-            
+
         ];
     }
 
@@ -59,14 +60,14 @@ class NoticeUI extends BaseUI
 
     public $rules = [
         'store' => [
-            'notice_title' => 'required|string|max:255',
-            'notice_date' => 'required|date',
-            'notice_details' => 'string|nullable',
+            'title' => 'required|string|max:255',
+            'slug' => 'required|string|max:255',
+            'date' => 'required|date',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date',
+            'content' => 'string|nullable',
             'is_scrollable' => 'required|boolean',
             'is_popup' => 'required|boolean',
-            'status' => 'required|boolean',
-            
-
         ],
         'update' => [
             'notice_title' => 'required|string|max:255',
@@ -76,7 +77,7 @@ class NoticeUI extends BaseUI
             'is_scrollable' => 'required|boolean',
             'is_popup' => 'required|boolean',
             'status' => 'required|boolean',
-            
+
         ]
     ];
 
@@ -90,10 +91,15 @@ class NoticeUI extends BaseUI
        return $model->is_popup ? "Yes" :"No";
     }
 
-    
+
     public function notice_image($model)
     {
        return $model->image() ? "<img style='width:50px' src=".$model->image()->path.">" :"No image" ;
     }
-  
+
+    public function status($model)
+    {
+        return view('core::admin.layouts.components.status', ['model' => $model]);
+    }
+
 }

@@ -15,9 +15,12 @@ class CreateNoticesTable extends Migration
     {
         Schema::create('notices', function (Blueprint $table) {
             $table->id();
-            $table->string("notice_title");
-            $table->date("notice_date");
-            $table->text("notice_details");
+            $table->string("title");
+            $table->string("slug");
+            $table->date("date");
+            $table->text("content");
+            $table->date("start_date")->nullable();
+            $table->date("end_date")->nullable();
             $table->boolean("is_scrollable")->default(0);
             $table->boolean("is_popup")->default(0);
             $table->boolean("status")->default(1);
