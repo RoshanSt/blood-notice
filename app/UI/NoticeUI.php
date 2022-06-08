@@ -70,31 +70,25 @@ class NoticeUI extends BaseUI
             'is_popup' => 'required|boolean',
         ],
         'update' => [
-            'notice_title' => 'required|string|max:255',
-            'notice_date' => 'required|date',
-            'notice_image' => 'nullable|string|max:255',
-            'notice_details' => 'string|nullable',
+            'title' => 'required|string|max:255',
+            'slug' => 'required|string|max:255',
+            'date' => 'required|date',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date',
+            'content' => 'string|nullable',
             'is_scrollable' => 'required|boolean',
             'is_popup' => 'required|boolean',
-            'status' => 'required|boolean',
-
         ]
     ];
 
-     public function is_scrollable($model)
+    public function is_scrollable($model)
     {
-       return $model->is_scrollable ? "Yes" :"No";
+       return config('notice.dropdown.yes_no.' . $model->is_scrollable);
     }
 
     public function is_popup($model)
     {
-       return $model->is_popup ? "Yes" :"No";
-    }
-
-
-    public function notice_image($model)
-    {
-       return $model->image() ? "<img style='width:50px' src=".$model->image()->path.">" :"No image" ;
+        return config('notice.dropdown.yes_no.' . $model->is_popup);
     }
 
     public function status($model)
