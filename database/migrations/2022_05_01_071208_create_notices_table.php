@@ -15,10 +15,10 @@ class CreateNoticesTable extends Migration
     {
         Schema::create('notices', function (Blueprint $table) {
             $table->id();
-            $table->string("title");
-            $table->string("slug");
+            $table->json("title");
+            $table->json("slug");
             $table->date("date");
-            $table->text("content");
+            $table->json("content");
             $table->date("start_date")->nullable();
             $table->date("end_date")->nullable();
             $table->boolean("is_scrollable")->default(0);

@@ -1,26 +1,12 @@
 {{ Form::media($model,['button' => 'Upload Image','type' => 'image']) }}
 <div class="form-row">
-   <div class="form-group col-md-12">
-       {{ Form::label('title',__($package.'::form.common.title'). ' (*)') }}
-       <div class="input-group mb-3">
-           {{ Form::text('title',null,[
-                    'class'=>'form-control' . ($errors->has('title') ? ' is-invalid' : ""),
-                    'placeholder'=>'Notice title',
-                    'data-slug' => '#slug'
-            ]) }}
-           @include('core::admin.layouts.components.validation',['name' => 'title'])
-       </div>
-   </div>
     <div class="form-group col-md-12">
-        {{ Form::Label('slug',__($package.'::form.common.slug'). ' (*)') }}
-        <div class="input-group mb-3">
-            {{ Form::text('slug',null,[
-            'class'=>'form-control' . ($errors->has('slug') ? ' is-invalid' : ""),
-            'placeholder'=>'Slug',
-            ]) }}
-            @include('core::admin.layouts.components.validation',['name' => 'slug'])
-        </div>
+        {{Form::lang($model,'en','title',__($package.'::form.common.title') . '(*)',true)}}
     </div>
+    <div class="form-group col-md-12">
+        {{Form::lang($model,'en','slug',__($package.'::form.common.slug') . '(*)')}}
+    </div>
+
    <div class="row">
         <div class="form-group col-md-4">
             {{ Form::label('date',__($package.'::form.common.date'). ' (*)') }}
@@ -64,11 +50,20 @@
             </div>
         </div>
     </div>
-   <div class="form-group col-md-12">
-       {{ Form::label('content',__($package.'::form.common.content'). ' (*)') }}
-       <div class="mb-3">
-           {{ Form::textarea('content',null,['class'=>'form-control editor' . ($errors->has('content') ? ' is-invalid' : "")]) }}
-           @include('core::admin.layouts.components.validation',['name' => 'content'])
-       </div>
-   </div>
+    <div class="form-group col-md-12">
+        {{Form::langTextarea($model,'en','content',__($package.'::form.common.content') . '(*)')}}
+    </div>
 </div>
+@section('nepali_fields')
+    <div class="form-row">
+        <div class="form-group col-md-12">
+            {{Form::lang($model,'np','title',__($package.'::form.common.title') . '(*)',true)}}
+        </div>
+        <div class="form-group col-md-12">
+            {{Form::lang($model,'np','slug',__($package.'::form.common.slug') . '(*)')}}
+        </div>
+        <div class="form-group col-md-12">
+            {{Form::langTextarea($model,'np','content',__($package.'::form.common.content') . '(*)')}}
+        </div>
+    </div>
+@endsection
