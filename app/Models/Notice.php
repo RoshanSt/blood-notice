@@ -14,7 +14,7 @@ class Notice extends BaseModel
 
     use HasTranslations;
 
-    public $translatable = ['title','slug','content'];
+    public $translatable = ['title','content'];
 
     protected $fillable = [
         'title',

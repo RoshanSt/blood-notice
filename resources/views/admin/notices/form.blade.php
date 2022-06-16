@@ -4,7 +4,14 @@
         {{Form::lang($model,'en','title',__($package.'::form.common.title') . '(*)',true)}}
     </div>
     <div class="form-group col-md-12">
-        {{Form::lang($model,'en','slug',__($package.'::form.common.slug') . '(*)')}}
+        {{ Form::label('slug',__('core::form.common.slug').' (*)') }}
+        <div class="input-group mb-3">
+            {{ Form::text('slug',null,[
+            'class'=>'form-control' . ($errors->has('slug') ? ' is-invalid' : ""),
+            'placeholder'=>__('core::form.common.slug')
+            ]) }}
+            @include('core::admin.layouts.components.validation',['name' => 'slug'])
+        </div>
     </div>
 
    <div class="row">
@@ -58,9 +65,6 @@
     <div class="form-row">
         <div class="form-group col-md-12">
             {{Form::lang($model,'np','title',__($package.'::form.common.title') . '(*)',true)}}
-        </div>
-        <div class="form-group col-md-12">
-            {{Form::lang($model,'np','slug',__($package.'::form.common.slug') . '(*)')}}
         </div>
         <div class="form-group col-md-12">
             {{Form::langTextarea($model,'np','content',__($package.'::form.common.content') . '(*)')}}

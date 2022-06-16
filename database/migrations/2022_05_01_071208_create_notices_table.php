@@ -16,7 +16,7 @@ class CreateNoticesTable extends Migration
         Schema::create('notices', function (Blueprint $table) {
             $table->id();
             $table->json("title");
-            $table->json("slug");
+            $table->string("slug");
             $table->date("date");
             $table->json("content");
             $table->date("start_date")->nullable();
