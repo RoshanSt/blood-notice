@@ -27,4 +27,13 @@ class Notice extends BaseModel
         'start_date',
         'end_date'
     ];
+
+    public function image()
+    {
+        $image = $this->medias()->where('type','image')->first();
+        if($image){
+            return $image->path;
+        }
+        return \Avatar::create($this->name)->toBase64();
+    }
 }

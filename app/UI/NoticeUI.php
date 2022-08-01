@@ -37,6 +37,11 @@ class NoticeUI extends BaseUI
                 'permission' => $this->permissions['edit'],
                 'route' => "admin.$this->route.status",
             ],
+            'show' => [
+                'permission' => $this->permissions['index'],
+                'route' => "admin.$this->route.show",
+                'icon' => 'bi bi-eye'
+            ],
             'edit' => [
                 'icon' => 'bi bi-pencil-square',
                 'permission' => $this->permissions['edit'],
