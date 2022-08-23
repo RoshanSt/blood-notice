@@ -24,6 +24,7 @@ class CreateNoticesTable extends Migration
             $table->boolean("is_scrollable")->default(0);
             $table->boolean("is_popup")->default(0);
             $table->boolean("status")->default(1);
+            $table->softDeletes();
             $table->timestamps();
         });
     }

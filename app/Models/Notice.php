@@ -4,11 +4,12 @@ namespace Notice\Models;
 
 use Core\Models\BaseModel;
 use Core\Models\Traits\HasMedia;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
 
 class Notice extends BaseModel
 {
-    use HasMedia;
+    use HasMedia,SoftDeletes;
 
     protected $table = "notices";
 
