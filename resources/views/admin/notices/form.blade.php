@@ -14,6 +14,17 @@
         </div>
     </div>
 
+    <div class="form-group col-12">
+        {{ Form::label('link','Link') }}
+        <div class="input-group mb-3">
+            {!! Form::text('link',null,[
+            'class'=>'form-control' . ($errors->has('link') ? ' is-invalid' : ""),
+            'placeholder'=>'link',
+            ]) !!}
+            @include('core::admin.layouts.components.validation',['name' => 'link'])
+        </div>
+    </div>
+
    <div class="row">
         <div class="form-group col-md-4">
             {{ Form::label('date',__($package.'::form.common.date'). ' (*)') }}

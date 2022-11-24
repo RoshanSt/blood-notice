@@ -4,18 +4,17 @@ namespace Notice\Models;
 
 use Core\Models\BaseModel;
 use Core\Models\Traits\HasMedia;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
 
 class Notice extends BaseModel
 {
-    use HasMedia,SoftDeletes;
+    use HasMedia;
 
     protected $table = "notices";
 
     use HasTranslations;
 
-    public $translatable = ['title','content'];
+    public $translatable = ['title', 'content'];
 
     protected $fillable = [
         'title',
@@ -31,10 +30,13 @@ class Notice extends BaseModel
 
     public function image()
     {
-        $image = $this->medias()->where('type','image')->first();
-        if($image){
-            return $image->path;
-        }
-        return \Avatar::create($this->name)->toBase64();
+        $image = $this->medias()->where('type', 'image')->first();
+        return $image ? $image->path : '';
+    }
+
+    public function pdf()
+    {
+        $image = $this->medias()->where('type', 'pdf')->first();
+        return $image ? $image->path : '';
     }
 }

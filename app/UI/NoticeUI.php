@@ -37,12 +37,6 @@ class NoticeUI extends BaseUI
                 'permission' => $this->permissions['edit'],
                 'route' => "admin.$this->route.status",
             ],
-            'show' => [
-                'permission' => $this->permissions['index'],
-                'route' => "admin.$this->route.show",
-                'icon' => 'bi bi-eye',
-                'placeholder' => 'Show'
-            ],
             'edit' => [
                 'icon' => 'bi bi-pencil-square',
                 'permission' => $this->permissions['edit'],
@@ -69,6 +63,7 @@ class NoticeUI extends BaseUI
             'title' => 'array',
             'title.en' => 'required|max:255|string',
             'title.np' => 'nullable|max:255|string',
+            'link' => 'string|nullable',
             'slug' => 'required|max:255|string',
             'content' => 'array|required',
             'content.np' => 'string|nullable',
@@ -83,6 +78,7 @@ class NoticeUI extends BaseUI
             'title' => 'array',
             'title.en' => 'required|max:255|string',
             'title.np' => 'nullable|max:255|string',
+            'link' => 'string|nullable',
             'slug' => 'required|max:255|string',
             'content' => 'array|required',
             'content.np' => 'string|nullable',
@@ -97,7 +93,7 @@ class NoticeUI extends BaseUI
 
     public function is_scrollable($model)
     {
-       return config('notice.dropdown.yes_no.' . $model->is_scrollable);
+        return config('notice.dropdown.yes_no.' . $model->is_scrollable);
     }
 
     public function is_popup($model)
@@ -109,5 +105,4 @@ class NoticeUI extends BaseUI
     {
         return view('core::admin.layouts.components.status', ['model' => $model]);
     }
-
 }

@@ -17,4 +17,13 @@ class NoticeRepository
     {
         $this->model = $model;
     }
+
+    public function searchable($params)
+    {
+        if (isset($params['name']) ? $params['name'] : '') {
+            $value = $params['name'];
+            $this->model = $this->model->where('title', 'like', "%$value%");
+        }
+        return $this;
+    }
 }

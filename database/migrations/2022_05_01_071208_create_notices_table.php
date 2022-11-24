@@ -19,12 +19,12 @@ class CreateNoticesTable extends Migration
             $table->string("slug");
             $table->date("date");
             $table->json("content");
+            $table->text('link')->nullable();
             $table->date("start_date")->nullable();
             $table->date("end_date")->nullable();
             $table->boolean("is_scrollable")->default(0);
             $table->boolean("is_popup")->default(0);
             $table->boolean("status")->default(1);
-            $table->softDeletes();
             $table->timestamps();
         });
     }
